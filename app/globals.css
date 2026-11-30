@@ -1,26 +1,156 @@
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+* {
+  box-sizing: border-box;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html,
+body {
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+body {
+  background: #f4f6fb;
+  color: #26334d;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.library-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 55px 35px;
+}
+
+.library-header {
+  padding: 35px;
+  margin-bottom: 35px;
+  background: #243653;
+  color: white;
+  border-radius: 22px;
+}
+
+.library-header h1 {
+  font-size: 36px;
+  margin: 0 0 12px;
+}
+
+.library-header p {
+  margin: 0;
+  color: #dce5f5;
+}
+
+.library-section h2 {
+  font-size: 27px;
+  margin-bottom: 22px;
+}
+
+.library-filters {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.library-search {
+  width: 100%;
+  max-width: 550px;
+  padding: 16px 20px;
+  border: 1px solid #d8deea;
+  border-radius: 12px;
+  background: white;
+  font-size: 16px;
+}
+
+.library-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+
+.library-checkbox input {
+  width: 18px;
+  height: 18px;
+  accent-color: #526fa8;
+}
+
+.library-count {
+  margin: 22px 0;
+  color: #697790;
+}
+
+.library-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.library-card {
+  padding: 25px;
+  min-height: 230px;
+  background: white;
+  border: 1px solid #e4e9f1;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px rgba(30, 48, 80, 0.06);
+}
+
+.library-icon {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.library-genre {
+  display: inline-block;
+  padding: 7px 12px;
+  margin-bottom: 15px;
+  background: #edf1fa;
+  color: #526fa8;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.library-card h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 0 0 12px;
+}
+
+.library-card p {
+  color: #78849a;
+  font-size: 14px;
+}
+
+.library-empty {
+  padding: 30px;
+  background: white;
+  border-radius: 14px;
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  .library-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .library-page {
+    padding: 25px 16px;
+  }
+
+  .library-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .library-header h1 {
+    font-size: 28px;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f6fb !important;
+  color: #26334d !important;
 }
