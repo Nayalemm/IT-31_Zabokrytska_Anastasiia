@@ -1,0 +1,27 @@
+
+.page {
+  padding: 40px 0;
+}
+
+.movie-detail {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+h2 {
+  color: #263b5e;
+  margin-bottom: 20px;
+}
+
+p {
+  margin-bottom: 15px;
+  font-size: 17px;
+}
+
+a {
+  color: #5276ad;
+  text-decoration: none;
+  font-weight: bold;
+}

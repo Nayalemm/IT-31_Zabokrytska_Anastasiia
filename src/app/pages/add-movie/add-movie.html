@@ -1,0 +1,92 @@
+
+<section class="page">
+  <h2>Додати новий фільм</h2>
+
+  <form #movieForm="ngForm" (ngSubmit)="addMovie(movieForm)">
+
+    <div class="form-group">
+      <label for="title">Назва фільму</label>
+
+      <input
+        type="text"
+        id="title"
+        name="title"
+        [(ngModel)]="newMovie.title"
+        #titleRef="ngModel"
+        required
+        minlength="3"
+        maxlength="50"
+      />
+
+      @if (submitted && titleRef.invalid) {
+        <small>
+          @if (titleRef.errors?.['required']) {
+            Поле обов'язкове
+          }
+          @if (titleRef.errors?.['minlength']) {
+            Введено недостатньо символів (мінімум 3)
+          }
+          @if (titleRef.errors?.['maxlength']) {
+            Максимум 50 символів
+          }
+        </small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="director">Режисер</label>
+
+      <input
+        type="text"
+        id="director"
+        name="director"
+        [(ngModel)]="newMovie.director"
+        #directorRef="ngModel"
+        required
+        minlength="3"
+        maxlength="50"
+      />
+
+      @if (submitted && directorRef.invalid) {
+        <small>
+          @if (directorRef.errors?.['required']) {
+            Поле обов'язкове
+          }
+          @if (directorRef.errors?.['minlength']) {
+            Введено недостатньо символів (мінімум 3)
+          }
+          @if (directorRef.errors?.['maxlength']) {
+            Максимум 50 символів
+          }
+        </small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="description">Опис фільму</label>
+
+      <textarea
+        id="description"
+        name="description"
+        [(ngModel)]="newMovie.description"
+        #descriptionRef="ngModel"
+        required
+        minlength="10"
+      ></textarea>
+
+      @if (submitted && descriptionRef.invalid) {
+        <small>
+          @if (descriptionRef.errors?.['required']) {
+            Поле обов'язкове
+          }
+          @if (descriptionRef.errors?.['minlength']) {
+            Опис повинен містити мінімум 10 символів
+          }
+        </small>
+      }
+    </div>
+
+    <button type="submit">Додати фільм</button>
+
+  </form>
+</section>

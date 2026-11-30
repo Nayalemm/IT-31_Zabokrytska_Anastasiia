@@ -1,0 +1,17 @@
+
+<section class="page">
+  <h2>Список фільмів</h2>
+
+  <div class="movie-list">
+    @for (movie of movies; track movie.id) {
+      <div class="movie-card">
+        <h3>{{ movie.title }}</h3>
+        <p>Режисер: {{ movie.director }}</p>
+
+        <a [routerLink]="['/movie', movie.id]">
+          Детальніше
+        </a>
+      </div>
+    }
+  </div>
+</section>
